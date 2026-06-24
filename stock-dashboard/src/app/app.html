@@ -1,0 +1,243 @@
+<div class="container">
+
+  <h1>📈 Market Terminal</h1>
+
+  <!-- Search -->
+
+  <div class="search-section">
+
+    <div class="search-box">
+
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="Search Apple, Tesla, Microsoft..."
+      />
+
+      <button (click)="search()">
+        🔍
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="dashboard">
+
+    <!-- LEFT -->
+
+    <div>
+
+      <!-- Selected Stock -->
+
+      <div
+        class="card"
+        *ngIf="quote"
+      >
+
+        <div class="stock-header">
+
+          <div>
+
+            <div class="stock-symbol">
+              {{ selectedSymbol }}
+            </div>
+
+            <div class="company-text">
+              Live Market Data
+            </div>
+
+          </div>
+
+          <div>
+
+            <div class="stock-price">
+              ${{ quote.c }}
+            </div>
+
+            <div
+              class="change-badge"
+              [class.green]="quote.d > 0"
+              [class.red]="quote.d < 0"
+            >
+              {{ quote.d }}
+              ({{ quote.dp }}%)
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="quote-grid">
+
+          <div class="metric">
+            <div class="metric-label">Open</div>
+            <div class="metric-value">
+              ${{ quote.o }}
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">High</div>
+            <div class="metric-value">
+              ${{ quote.h }}
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">Low</div>
+            <div class="metric-value">
+              ${{ quote.l }}
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">Prev Close</div>
+            <div class="metric-value">
+              ${{ quote.pc }}
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Chart -->
+
+  
+
+<div
+  class="card chart-card"
+  *ngIf="quote"
+>
+
+  <div class="chart-header">
+
+    <h2>Price Trend</h2>
+
+    <div class="chart-filters">
+
+      <button
+        [class.active]="selectedChartType === '1D'"
+        (click)="loadIntradayChart()"
+      >
+        1D
+      </button>
+
+      <button
+        [class.active]="selectedChartType === '1M'"
+        (click)="loadMonthlyChart()"
+      >
+        1M
+      </button>
+
+    </div>
+
+  </div>
+
+  <canvas id="priceChart"></canvas>
+
+</div>
+
+      <!-- Search Results -->
+
+      <div
+        class="card"
+        *ngIf="suggestions.length"
+      >
+
+        <h2>Search Results</h2>
+
+        <div
+          class="result-row"
+          *ngFor="let stock of suggestions"
+        >
+
+          <div
+            class="stock-info"
+            (click)="selectStock(stock.symbol)"
+          >
+
+            <strong>
+              {{ stock.symbol }}
+            </strong>
+
+            <span>
+              {{ stock.description }}
+            </span>
+
+          </div>
+
+          <button
+            class="add-btn"
+            (click)="toggleWatchlist(stock.symbol)"
+          >
+
+            {{
+              isInWatchlist(stock.symbol)
+                ? 'Remove'
+                : 'Add'
+            }}
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div>
+
+      <div class="card">
+
+        <h2>
+          Watchlist
+        </h2>
+
+        <div
+          *ngIf="watchlist.length === 0"
+          class="empty-watchlist"
+        >
+          No stocks added.
+        </div>
+
+        <div
+          *ngFor="let symbol of watchlist"
+          class="watch-item"
+        >
+
+          <div
+            class="watch-symbol"
+            (click)="selectStock(symbol)"
+          >
+            {{ symbol }}
+          </div>
+
+          <div
+            *ngIf="watchlistQuotes[symbol]"
+            class="watch-price"
+          >
+
+            ${{ watchlistQuotes[symbol].c }}
+
+          </div>
+
+          <button
+            class="remove-btn"
+            (click)="toggleWatchlist(symbol)"
+          >
+            Remove
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

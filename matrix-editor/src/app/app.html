@@ -1,0 +1,111 @@
+<div class="container">
+
+  <h1>Matrix Editor</h1>
+
+  <div class="controls">
+
+    <input
+      type="number"
+      [(ngModel)]="n"
+      placeholder="Enter N"
+      min="1"
+    />
+
+    <button (click)="generateMatrix()">
+      Generate
+    </button>
+
+    <button (click)="updateMatrix()">
+      Update
+    </button>
+
+    <button (click)="resetMatrix()">
+      Reset
+    </button>
+
+  </div>
+
+  @if (matrix.length > 0) {
+
+    <h2>Edit Matrix ({{ n }} × {{ n }})</h2>
+
+    <div class="header-row">
+
+      <span class="row-label"></span>
+
+      @for (col of matrix[0]; track $index) {
+
+        <span class="header-cell">
+          C{{ $index + 1 }}
+        </span>
+
+      }
+
+    </div>
+
+    @for (row of matrix; track $index; let i = $index) {
+
+      <div class="matrix-row">
+
+        <span class="row-label">
+          R{{ i + 1 }}
+        </span>
+
+        @for (cell of row; track $index; let j = $index) {
+
+          <input
+            type="number"
+            [(ngModel)]="matrix[i][j]"
+            (input)="markEdited(i, j)"
+            [class.edited]="isEdited(i, j)"
+          />
+
+        }
+
+      </div>
+
+    }
+
+  }
+
+  @if (displayMatrix.length > 0) {
+
+    <h2>View Matrix</h2>
+
+    <div class="header-row">
+
+      <span class="row-label"></span>
+
+      @for (col of displayMatrix[0]; track $index) {
+
+        <span class="header-cell">
+          C{{ $index + 1 }}
+        </span>
+
+      }
+
+    </div>
+
+    @for (row of displayMatrix; track $index; let i = $index) {
+
+      <div class="matrix-row">
+
+        <span class="row-label">
+          R{{ i + 1 }}
+        </span>
+
+        @for (value of row; track $index) {
+
+          <span class="cell">
+            {{ value }}
+          </span>
+
+        }
+
+      </div>
+
+    }
+
+  }
+
+</div>
